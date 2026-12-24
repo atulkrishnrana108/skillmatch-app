@@ -1,0 +1,21 @@
+const assert = require("node:assert/strict");
+const ts = require("typescript");
+const fs = require("node:fs");
+const source = fs.readFileSync("src/lib/job-preferences.ts", "utf8");
+const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+const mod = { exports: {} };
+new Function("module", "exports", js)(mod, mod.exports);
+const { matchesRole, matchesPreferences, matchesSearch } = mod.exports;
+assert.ok(matchesRole("Accounting Intern / Executive Assistant", "Accountant"));
+assert.ok(matchesRole("Front-End Developer", "Frontend Developer"));
+assert.ok(matchesRole("Frontend Intern", "Frontend Developer"));
+assert.ok(!matchesRole("Sales Intern", "Accountant"));
+assert.ok(matchesPreferences({type:"Internship", workplace:"Remote", country:"India", city:"Remote"}, {type:"Internship", workplace:"Remote", country:"India"}));
+assert.ok(!matchesPreferences({type:"Full-time", workplace:"Remote", country:"India", city:"Remote"}, {type:"Internship"}));
+assert.ok(!matchesPreferences({type:"Internship", workplace:"Remote", country:"India", city:"Remote"}, {city:"Bangalore"}));
+console.log("PASS role and preference filters");
+
+assert.ok(matchesSearch("Financial Analyst", "finance"));
+assert.ok(matchesSearch("Video Editor Intern", "editor"));
+assert.ok(!matchesSearch("Video Editor Intern", "finance"));
+console.log("PASS free-text search");
