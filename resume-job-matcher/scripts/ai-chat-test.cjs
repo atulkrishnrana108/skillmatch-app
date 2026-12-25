@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const ts = require("typescript");
 require.extensions[".ts"] = (module, file) => module._compile(ts.transpileModule(fs.readFileSync(file, "utf8"),
   {compilerOptions: {module: ts.ModuleKind.CommonJS}}).outputText, file);
-const { readChatInput, responseText, summarizeReport } = require("../src/lib/ai-chat.ts");
+const { readChatInput, responseText, summarizeReport, chatServiceError } = require("../src/lib/ai-chat.ts");
 const messages = [{role:"user",content:"resume kaise banta hai"}, {role:"assistant",content:"Open Build resume."},
   {role:"user",content:"aur phir?"}];
 assert.deepEqual(readChatInput({messages}).messages, messages);
@@ -18,6 +18,10 @@ assert.equal(context.report.rawText, undefined);
 assert.deepEqual(context.report.gaps, ["Excel"]);
 assert.equal(responseText({output:[{type:"reasoning"},{type:"message",content:[{type:"output_text",text:"Hello"}]}]}), "Hello");
 assert.equal(responseText({output:[]}), "");
+assert.match(chatServiceError(429, {error:{code:"credit_balance_exhausted"}}).error, /billing/);
+assert.match(chatServiceError(404, {error:{code:"model_not_found"}}).error, /model/);
+assert.match(chatServiceError(401, null).error, /authorize/);
+assert.match(chatServiceError(429, null).error, /rate limit/);
 console.log("PASS AI chat messages, report summary and response parsing");
 
 async function testRoute() {

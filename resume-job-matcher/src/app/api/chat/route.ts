@@ -1,5 +1,20 @@
 import { CHAT_INSTRUCTIONS, readChatInput, responseText } from "@/lib/ai-chat";
 
+function chatServiceError(status: number, payload: unknown): { error: string; status: number } {
+  const code = payload && typeof payload === "object" && "error" in payload &&
+    payload.error && typeof payload.error === "object" && "code" in payload.error ? payload.error.code : "";
+  if (["credit_balance_exhausted", "insufficient_quota", "organization_spend_limit_exceeded",
+    "project_spend_limit_exceeded", "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded"].includes(String(code))) {
+    return { error: "OpenAI API budget or credits are exhausted. The app owner should check API billing and usage limits.", status: 429 };
+  }
+  if (status === 401 || status === 403) return { error: "OpenAI could not authorize this app request. The app owner should check the API project configuration.", status: 502 };
+  if (status === 404 || code === "model_not_found") return { error: "The configured AI model is unavailable to this API project. The app owner should check model access.", status: 502 };
+  if (status === 429) return { error: "OpenAI rate limit reached. Please wait briefly before trying again.", status: 429 };
+  if (status >= 500) return { error: "OpenAI is temporarily unavailable. Please try again later.", status: 502 };
+  return { error: "OpenAI could not process this request. The app owner should review the AI setup.", status: 502 };
+}
+
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -44,7 +59,10 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(45_000),
     });
-    if (!response.ok) return Response.json({ error: "AI service could not answer right now. Check the app's API setup or try again." }, { status: response.status === 429 ? 429 : 502 });
+    if (!response.ok) {
+      const failure = chatServiceError(response.status, await response.json().catch(() => null));
+      return Response.json({ error: failure.error }, { status: failure.status });
+    }
     const text = responseText(await response.json());
     if (!text) return Response.json({ error: "No answer was returned. Please try again." }, { status: 502 });
     return Response.json({ text });
