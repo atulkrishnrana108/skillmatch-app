@@ -51,14 +51,26 @@ function AnalyzeInner() {
     try {
       let res: Response;
       const preferences = { targetRole: role, targetCountry: country, targetCity: city, targetType: type, targetWorkplace: workplace };
-      if (file) {
+      if (file && /\.pdf$/i.test(file.name)) {
+        let extracted: string;
+        try {
+          const { readPdfText } = await import("@/lib/read-pdf-text");
+          extracted = await readPdfText(file);
+        } catch {
+          throw Error("Could not read this PDF. Try a text-based PDF or paste your resume text instead.");
+        }
+        if (extracted.length < 50) throw Error("This PDF has little readable text. For scanned PDFs, paste the resume text instead.");
+        res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: extracted, fileName: file.name, ...preferences }) });
+      } else if (file) {
         const form = new FormData(); form.append("file", file);
         Object.entries(preferences).forEach(([key, value]) => form.append(key, value));
         res = await fetch("/api/analyze", { method: "POST", body: form });
       } else {
         res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, ...preferences }) });
       }
-      const data = await res.json();
+      const responseText = await res.text();
+      let data;
+      try { data = JSON.parse(responseText); } catch { throw Error("The server could not complete the analysis. Please try again."); }
       if (!res.ok) throw Error(data.error || "Analysis failed.");
       router.push(`/results/${data.analysis.id}`);
     } catch (e) { setError(e instanceof Error ? e.message : "Please try again."); }
