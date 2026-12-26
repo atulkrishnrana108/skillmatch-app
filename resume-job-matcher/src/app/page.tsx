@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Briefcase, Check, FileSearch, FileText, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, FileSearch, FileText, Layers, Sparkles } from "lucide-react";
+import SkillMatchHeroScene from "@/components/SkillMatchHeroScene";
+import "./hero-scene.css";
 
 const actions = [
   { href: "/analyze", title: "Analyze a resume", description: "Compare your skills with the roles you want and explore the gaps.", icon: FileSearch, action: "Start analysis", tone: "indigo" },
@@ -17,20 +19,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">Check a resume, create one from scratch, or browse opportunities. Start wherever you are.</p>
           <Link href="/analyze?sample=1" className="hero-sample-link">Try a sample resume <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="preview-wrap" aria-label="Illustrative example report">
-          <div className="preview-card">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-700">Example report</span>
-              <span className="preview-dot" />
-            </div>
-            <p className="mt-3 text-xl font-extrabold text-slate-900">Frontend Intern</p>
-            <p className="mt-1 text-sm text-slate-500">Skill comparison</p>
-            <div className="mt-4 space-y-2">
-              <div className="preview-row"><span className="preview-check"><Check className="h-4 w-4" /></span><span>React, HTML, CSS</span><b className="ml-auto text-emerald-700">Matched</b></div>
-              <div className="preview-row"><span className="preview-learn">+</span><span>TypeScript</span><b className="ml-auto text-amber-700">To learn</b></div>
-            </div>
-          </div>
-        </div>
+        <SkillMatchHeroScene />
       </section>
       <section className="mt-9" aria-labelledby="start-heading">
         <p className="section-kicker">Your starting points</p>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Briefcase, ChevronDown, FileSearch, FileText, Menu, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import ColorPicker from "@/components/ColorPicker";
 
 const main = [
   { href: "/", label: "Home" },
@@ -41,6 +42,7 @@ export default function Navbar() {
           </details>
         </nav>
         <div className="flex items-center gap-2">
+          <ColorPicker />
           <ThemeToggle />
           <button type="button" aria-label={mobile ? "Close navigation" : "Open navigation"} aria-expanded={mobile} aria-controls="mobile-navigation" onClick={() => setMobile(!mobile)}
             className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700 lg:hidden">{mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>

@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CareerReminders from "@/components/CareerReminders";
 import ChatLauncher from "@/components/ChatLauncher";
+import { accentBootstrap } from "@/lib/theme-accent";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F8FAFC" };
 
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('skillmatch-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: accentBootstrap }} />
       </head>
       <body className="text-slate-900 antialiased">
         <Navbar />
