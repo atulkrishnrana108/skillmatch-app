@@ -1,0 +1,246 @@
+/* Glassmorphism Surface Helpers */
+.sm-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 0 var(--border-specular),
+    0 18px 42px -14px var(--shadow-ambient);
+}
+
+.sm-glass-strong {
+  background: var(--surface-card-strong);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 0 var(--border-specular),
+    0 24px 54px -16px var(--shadow-deep);
+}
+
+/* ============================================================================
+   3D Hero Stage & Motion Primitives
+   ============================================================================ */
+.sm-hero-perspective {
+  perspective: 1280px;
+  perspective-origin: 50% 48%;
+}
+
+.sm-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.sm-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes sm-float-resume {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(2deg) rotateY(-4deg) rotateZ(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0, -13px, 8px) rotateX(-1.5deg) rotateY(4deg) rotateZ(0.7deg);
+  }
+}
+
+@keyframes sm-float-match-card {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 56px) rotateY(-7deg) rotateX(2deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 64px) rotateY(-3deg) rotateX(-1deg);
+  }
+}
+
+@keyframes sm-float-telemetry {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 40px) rotateY(5deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 48px) rotateY(2deg);
+  }
+}
+
+@keyframes sm-scan-beam {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes sm-shadow-breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.88);
+    opacity: 0.34;
+  }
+}
+
+@keyframes sm-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sm-ring-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.sm-anim-resume {
+  animation: sm-float-resume 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sm-anim-match-card {
+  animation: sm-float-match-card 6.4s ease-in-out infinite;
+  animation-delay: -1.6s;
+  will-change: transform;
+}
+
+.sm-anim-telemetry {
+  animation: sm-float-telemetry 6.8s ease-in-out infinite;
+  animation-delay: -3.1s;
+  will-change: transform;
+}
+
+.sm-anim-scan {
+  animation: sm-scan-beam 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.sm-anim-shadow {
+  animation: sm-shadow-breathe 7.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sm-anim-glow {
+  animation: sm-glow-breathe 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sm-anim-ring-dash {
+  animation: sm-ring-dash 18s linear infinite;
+}
+
+/* ============================================================================
+   Reduced Motion Compliance (OS preference OR user toggle)
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sm-anim-resume,
+  .sm-anim-match-card,
+  .sm-anim-telemetry,
+  .sm-anim-scan,
+  .sm-anim-shadow,
+  .sm-anim-glow,
+  .sm-anim-ring-dash {
+    animation: none !important;
+  }
+
+  .sm-anim-scan {
+    display: none;
+  }
+}
+
+[data-reduced-motion="true"] .sm-anim-resume,
+[data-reduced-motion="true"] .sm-anim-match-card,
+[data-reduced-motion="true"] .sm-anim-telemetry,
+[data-reduced-motion="true"] .sm-anim-scan,
+[data-reduced-motion="true"] .sm-anim-shadow,
+[data-reduced-motion="true"] .sm-anim-glow,
+[data-reduced-motion="true"] .sm-anim-ring-dash {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] .sm-anim-scan {
+  display: none;
+}
+
+/* Tokens used by the 3D preview, aligned with SkillMatch's existing theme. */
+.skillmatch-hero-theme {
+  min-width: 0;
+  --accent-soft: color-mix(in srgb, var(--accent-main) 48%, white);
+  --accent-dark-ink: var(--accent-ink, #4035af);
+  --bg-subtle: #f1f5f9;
+  --surface-card-strong: rgba(255, 255, 255, .96);
+  --surface-glass: rgba(255, 255, 255, .82);
+  --surface-paper: rgba(255, 255, 255, .95);
+  --surface-paper-layer: rgba(225, 231, 248, .9);
+  --border-glass: rgba(51, 65, 85, .16);
+  --border-specular: rgba(255, 255, 255, .95);
+  --ink-primary: #17213a;
+  --ink-secondary: #334155;
+  --ink-muted: #526079;
+  --shadow-ambient: rgba(30, 41, 85, .18);
+  --shadow-deep: rgba(30, 41, 85, .28);
+}
+[data-theme="dark"] .skillmatch-hero-theme {
+  --accent-dark-ink: color-mix(in srgb, var(--accent-main) 32%, white);
+  --bg-subtle: #151d2d;
+  --surface-card-strong: rgba(26, 34, 51, .96);
+  --surface-glass: rgba(26, 34, 51, .85);
+  --surface-paper: rgba(26, 34, 51, .96);
+  --surface-paper-layer: rgba(45, 56, 82, .9);
+  --border-glass: rgba(204, 215, 244, .18);
+  --border-specular: rgba(204, 215, 244, .2);
+  --ink-primary: #eef1fa;
+  --ink-secondary: #c7d1e4;
+  --ink-muted: #a9b8d1;
+  --shadow-ambient: rgba(0, 0, 0, .35);
+  --shadow-deep: rgba(0, 0, 0, .55);
+}
+.hero-demo-label {
+  text-align: center;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.welcome-hero:has(.skillmatch-hero-theme) {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+@media (max-width: 900px) {
+  .welcome-hero:has(.skillmatch-hero-theme) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .skillmatch-hero-theme { margin-inline: -1rem; }
+  .skillmatch-hero-theme .sm-hero-perspective { min-height: 430px; }
+  .skillmatch-hero-theme .sm-hero-perspective > .sm-preserve-3d { height: 390px; }
+}
+
+
