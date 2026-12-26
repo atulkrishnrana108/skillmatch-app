@@ -1,0 +1,48 @@
+{
+  "name": "nextjs-postgresql-template",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:analysis": "node scripts/analysis-test.cjs",
+    "test:guide": "node scripts/guide-chat-test.cjs",
+    "test:ai-chat": "node scripts/ai-chat-test.cjs",
+    "test:jobs": "node scripts/job-preferences-test.cjs",
+    "test:feeds": "node scripts/job-feeds-test.cjs",
+    "test:builder": "node scripts/resume-builder-test.cjs",
+    "test:live": "node scripts/live-check.cjs",
+    "test:career": "node scripts/career-test.cjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@expo-google-fonts/noto-sans": "^0.4.2",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.95.0",
+    "mammoth": "^1.13.1",
+    "next": "16.4.6",
+    "pdf-parse": "^2.4.5",
+    "pg": "8.20.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "pdfjs-dist": "5.4.296"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  }
+}
